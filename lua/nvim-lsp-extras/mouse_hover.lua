@@ -7,7 +7,7 @@ local function make_params(bufnr, pos, line)
         local row, col = pos[1] - 1, pos[2]
 
         return {
-            textDocument = { uri = vim.uri_from_bufnr(bufnr) },
+            textDocument = { uri = vim.uri.from_buf(bufnr) },
             position = {
                 line = row,
                 character = vim.str_utfindex(line, client.offset_encoding, col),
